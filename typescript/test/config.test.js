@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { defineConfig } from '@stam/config';
+import { defineConfig } from '@stamhq/config';
 
 function plan(verify) {
   return defineConfig({ ci: {

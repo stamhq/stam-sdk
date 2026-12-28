@@ -1,30 +1,21 @@
 # Stam CI for TypeScript
 
-[Install `@stam/config`](../README.md) and save this example as `stam.config.ts` at the repository root.
+Install [`@stamhq/config`](https://www.npmjs.com/package/@stamhq/config) from npm in your project root.
 
-```ts
-import { defineConfig } from '@stam/config';
-
-export default defineConfig({
-  ci: {
-    environments: ({ container, runner }) => ({
-      node: container('node:24')
-        .runner(runner.linux_x86_4vcpus),
-    }),
-    jobs: ({ job }) => ({
-      greet: job('Greet')
-        .run('Say hello', 'echo "Hello from Stam CI"'),
-    }),
-    workflows: ({ workflow, environments, jobs }) => ({
-      hello: workflow('Hello world')
-        .onProposed()
-        .using(environments.node)
-        .next(jobs.greet),
-    }),
-  },
-});
+```sh
+npm install --save-dev @stamhq/config
 ```
 
-Run `stam ci validate` in a signed-in Stam checkout. Commit the configuration and dependency files, then run `stam submit`. Open **Hello world** in the Change’s Checks to see the greeting.
+Import `defineConfig` from `@stamhq/config` in your root `stam.config.ts`. The [SDK README](../README.md) shows how to run a first workflow and how to run lint and tests in parallel before building.
 
-[Build a parallel workflow](https://stam.dev/docs/ci#dependencies) · [Configuration reference](https://stam.dev/docs/ci#configuration)
+## Develop the SDK
+
+From this repository's `typescript/` directory, install the locked compiler, build the JavaScript and type declarations, and run the tests.
+
+```sh
+npm ci
+npm run build
+npm test
+```
+
+Commit any changes to `dist/` with the corresponding source changes. The distribution test compares a fresh build with the checked-in files.

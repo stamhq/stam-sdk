@@ -1,4 +1,4 @@
-import { defineConfig } from '@stam/config';
+import { defineConfig } from '@stamhq/config';
 
 defineConfig({
   ci: {
